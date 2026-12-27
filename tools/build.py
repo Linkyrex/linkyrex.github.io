@@ -28,25 +28,18 @@ def chips(*names):
     return '<ul class="chips">' + "".join(f"<li>{icon(n)}{n}</li>" for n in names) + "</ul>"
 
 # (company chips, title, one line, tech, details, links)
-WORK = [
- (("Red Hat","Commerzbank"), "RHEL 7 to 8 at bank scale", "Automated migration under BaFin and GDPR rules.",
-  ("Ansible","GCP","Azure","VMware"),
-  [("Problem","A bank’s servers had to move to a new major release."),("Built","Ansible automation for the migration, and automated provisioning on GCP, Azure and VMware."),("Result","3,000 servers migrated from RHEL 7 to 8.")], ""),
- ((), "Several Airflow projects per host", "Critical infrastructure.",
-  ("Ansible","Airflow","Docker"),
-  [("Problem","The deployment allowed one project per environment. A second one would have overwritten the first one’s containers and database volume."),("Built","Separate names, ports, volumes and variables per project, with a port conflict check before every deployment."),("Decision","Keep all existing names, so the running project did not have to move."),("Result","Merged. Rendered templates for the existing project stayed byte-identical.")], ""),
- ((), "Safe access to an isolated zone", "Deny by default, verified TLS.",
-  ("Nginx","Squid","TLS/PKI"),
-  [("Problem","A monitoring system in an isolated zone needed HTTPS access from the corporate network and limited access outbound."),("Built","An Nginx reverse proxy with verified TLS backends and a Squid outbound proxy."),("Decision","Deny by default. Squid only reaches hosts and domains on an allowlist."),("Result","HTTPS access confirmed working and the deny rule tested.")], ""),
- ((), "GBA games running natively on PSP", "Own project. Low-level C, tested on real hardware.",
-  ("C","PSP","Docker"),
-  [("Problem","Run a decompiled GBA game on the PSP’s own processor, without an emulator."),("Built","PSP ports of The Minish Cap and Pokémon Mystery Dungeon, on top of community decompilation and port projects, using AI coding agents."),("Decision","Make the PSP emulator as strict as the hardware, so crashes show up in automated tests."),("Result","Minish Cap: 60 fps full screen on a PSP-3000 (sharp and raw filters)."),("Note","No ROMs included. Not affiliated with Nintendo or other rights holders.")],
-  '<a href="https://github.com/Linkyrex/minish-cap-psp">Minish Cap</a> <a href="https://github.com/Linkyrex/pmd-red-psp">Mystery Dungeon</a>'),
- ((), "Long-term memory for AI agents", "Own project. One database for every session.",
-  ("PostgreSQL","MCP","Docker"),
-  [("Problem","AI assistants forget between sessions, and notes kept on one machine do not follow you."),("Built","A PostgreSQL database that assistants read and write through the Model Context Protocol, with hourly backups."),("Decision","One database as the source of truth, instead of note files on each machine."),("Result","I use it daily as my worklog across sessions.")],
-  '<a href="https://github.com/Linkyrex/mindmap">Source</a>'),
-]
+JOB = [(('Red Hat', 'Commerzbank'), 'RHEL 7 to 8 at bank scale', 'Automated migration under BaFin and GDPR rules.', ('Ansible', 'GCP', 'Azure', 'VMware'), [('Problem', 'A bank’s servers had to move to a new major release.'), ('Built', 'Ansible automation for the migration, and automated provisioning on GCP, Azure and VMware.'), ('Result', '3,000 servers migrated from RHEL 7 to 8.')], ''),
+ (('Red Hat',), 'OpenShift infrastructure as code', 'Fiducia &amp; GAD, banking IT.', ('Ansible', 'OpenShift'), [('Built', 'Infrastructure as code with Ansible for a large OpenShift environment, under BaFin and GDPR requirements.')], ''),
+ (('Red Hat', 'Bosch'), 'Hybrid cloud on OpenShift', 'Infrastructure as code for industry.', ('Ansible', 'OpenShift'), [('Built', 'Infrastructure as code with Ansible and OpenShift for hybrid cloud.')], ''),
+ ((), 'Several Airflow projects per host', 'Critical infrastructure.', ('Ansible', 'Airflow', 'Docker'), [('Problem', 'The deployment allowed one project per environment. A second one would have overwritten the first one’s containers and database volume.'), ('Built', 'Separate names, ports, volumes and variables per project, with a port conflict check before every deployment.'), ('Decision', 'Keep all existing names, so the running project did not have to move.'), ('Result', 'Merged. Rendered templates for the existing project stayed byte-identical.')], ''),
+ ((), 'Safe access to an isolated zone', 'Deny by default, verified TLS.', ('Nginx', 'Squid', 'TLS/PKI'), [('Problem', 'A monitoring system in an isolated zone needed HTTPS access from the corporate network and limited access outbound.'), ('Built', 'An Nginx reverse proxy with verified TLS backends and a Squid outbound proxy.'), ('Decision', 'Deny by default. Squid only reaches hosts and domains on an allowlist.'), ('Result', 'HTTPS access confirmed working and the deny rule tested.')], '')]
+
+OWN = [((), 'The Minish Cap on PSP', 'GBA game running natively, not emulated.', ('C', 'PSP', 'Docker', 'GitHub Actions'), [('Problem', 'Run a decompiled GBA game on the PSP’s own processor.'), ('Built', 'A native port on top of community decompilation and port projects, with AI coding agents. Releases, CI and contributor docs.'), ('Decision', 'Make the PSP emulator as strict as the hardware, so crashes show up in automated tests.'), ('Result', '60 fps full screen on a PSP-3000 (sharp and raw filters). GPL-3.0.')], '<a href="https://github.com/Linkyrex/minish-cap-psp">Code on GitHub</a>'),
+ ((), 'Long-term memory for AI agents', 'Own project. One database for every session.', ('PostgreSQL', 'MCP', 'Docker'), [('Problem', 'AI assistants forget between sessions, and notes kept on one machine do not follow you.'), ('Built', 'A PostgreSQL database that assistants read and write through the Model Context Protocol, with hourly backups.'), ('Decision', 'One database as the source of truth, instead of note files on each machine.'), ('Result', 'I use it daily as my worklog across sessions.')], '<a href="https://github.com/Linkyrex/mindmap">Code on GitHub</a>'),
+ ((), 'Mystery Dungeon on PSP', 'Second native port, with a wider view.', ('C', 'PSP', 'Docker', 'GitHub Actions'), [('Built', 'A native port of Pokémon Mystery Dungeon: Red Rescue Team, with a wider view than the GBA and standard save files.'), ('Decision', 'No game data in the repository. It is read from the player’s own ROM.'), ('Result', '60 fps on a PSP-3000, skipping pictures at busy moments. GPL-3.0.')], '<a href="https://github.com/Linkyrex/pmd-red-psp">Code on GitHub</a>'),
+ ((), 'FireRed PSP extras', 'Additions to another developer’s port.', ('C', 'PSP', 'Bash'), [('Built', 'Autosave, instant text and picture filters for JustKidding23’s PSP port.'), ('Decision', 'Ship only a patch and a build script, no game code. GPL-3.0.')], '<a href="https://github.com/Linkyrex/firered-psp-extras">Code on GitHub</a>'),
+ ((), 'YouTube Unstick for Safari', 'Reloads stuck videos at the same position.', (), [('Built', 'A small Safari extension with no network requests and no data collection.'), ('Decision', 'At most 3 reloads per video in 2 minutes, so it cannot loop. MIT.')], '<a href="https://github.com/Linkyrex/youtube-unstick-safari">Code on GitHub</a>'),
+ ((), 'Button icon plugin', 'PSP kernel plugin.', ('C', 'PSP'), [('Built', 'A plugin that swaps the button icons in memory, so prompts match remapped controls.'), ('Decision', 'Change no game files. Tested on a PSP-3000. MIT.')], '<a href="https://github.com/Linkyrex/mh3-icon-swap">Code on GitHub</a>')]
 
 def card(who, title, line, tech, details, links):
     who_html = chips(*who) if who else ""
@@ -68,9 +61,9 @@ MONTHS = ["02/2024 – 12/2026","01/2024 – 02/2024","09/2019 – 11/2023","09/
 def job(i, j):
     _, logo, company, role, line = j
     extra = chips("Commerzbank", "Fiducia &amp; GAD", "Bosch") if logo == "Red Hat" else ""
-    file = {0: "cns", 3: "emenes"}.get(i)
+    file = {0: "cns.svg", 1: "dmg.png", 3: "emenes.svg", 4: "dig.png"}.get(i)
     if file:
-        tag = f'<p><span class="logo {file}"><img src="assets/logos/{file}.svg" alt=""></span></p>'
+        tag = f'<p><span class="logo {file.split(".")[0]}"><img src="assets/logos/{file}" alt=""></span></p>'
     else:
         tag = chips("Red Hat") if logo == "Red Hat" else ""
     return (f'<li><div>{tag}<p class="when">{MONTHS[i]}</p><h3>{company}</h3>'
@@ -112,7 +105,7 @@ page = f'''<!doctype html>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar wrap">
-  <nav aria-label="Sections"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Sections"><a href="#work">Work</a><a href="#open-source">Open source</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
   <button id="theme" type="button" aria-label="Switch colour theme" style="visibility:hidden">◐</button>
 </header>
 <main id="main" class="wrap">
@@ -134,9 +127,18 @@ page = f'''<!doctype html>
 </section>
 
 <section id="work" aria-labelledby="work-h">
-  <h2 id="work-h">Selected work</h2>
-  <div class="grid">{"".join(card(*w) for w in WORK)}</div>
-  <p class="more">More: <a href="https://github.com/Linkyrex/youtube-unstick-safari">YouTube fix for Safari</a> · <a href="https://github.com/Linkyrex/firered-psp-extras">FireRed PSP extras</a> · <a href="https://github.com/Linkyrex/mh3-icon-swap">MH3 button plugin</a></p>
+  <h2 id="work-h">Professional work</h2>
+  <div class="grid">{"".join(card(*w) for w in JOB)}</div>
+</section>
+
+<hr>
+
+<section id="open-source" aria-labelledby="os-h">
+  <h2 id="os-h">Open source and own projects</h2>
+  <div class="grid">{"".join(card(*w) for w in OWN)}</div>
+  <p class="more">Upstream: <a href="https://github.com/Xowie89/The-farmer-was-replaced/pull/1">merged pull request</a> · <a href="https://github.com/go-gitea/gitea/issues/31304">bug report to Gitea</a></p>
+  <p class="more">More: <a href="https://github.com/Linkyrex/Api-Showcase-Hub">Api-Showcase-Hub</a> · <a href="https://github.com/Linkyrex/bhat-check">bhat-check</a></p>
+  <p class="fine">No ROMs or game assets included. Not affiliated with Nintendo, Capcom or other rights holders.</p>
 </section>
 
 <section aria-labelledby="ai-h">
