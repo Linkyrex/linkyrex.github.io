@@ -11,14 +11,14 @@ a{color:var(--accent);text-underline-offset:.18em}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .skip{position:absolute;left:-999rem}.skip:focus{left:1rem;top:1rem;background:var(--card);padding:.5rem}
 .bar{display:flex;justify-content:space-between;align-items:center;padding-top:.75rem;gap:1rem}
-nav{display:flex;flex-wrap:wrap;gap:0 1rem}nav a{padding:.5rem 0}
-button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;cursor:pointer}
+nav{display:flex;flex-wrap:wrap;gap:0 .8rem}nav a{padding:.5rem 0}
+button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;cursor:pointer;white-space:nowrap}
 h1{font-size:clamp(1.9rem,7vw,2.8rem);line-height:1.1;margin:0}
 h2{font-size:1.4rem;margin:0 0 1rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
 h3{font-size:1.1rem;line-height:1.3;margin:0 0 .5rem}
 section{padding-top:3rem}
 .hero{display:grid;gap:1.25rem;padding-top:2rem}
-.hero img{width:11rem;height:11rem;border-radius:.6rem}
+.hero img{width:12rem;height:auto;border-radius:.6rem}
 .role{font-size:1.2rem;color:var(--accent);font-weight:600;margin:.35rem 0}
 .meta,.org,.when,.fine,.tag{color:var(--dim)}
 .actions{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;padding:0}
@@ -38,7 +38,7 @@ article dd{margin:0}
 footer{color:var(--dim);font-size:.85rem;padding-top:3rem;padding-bottom:2rem}
 @media (min-width:44rem){
   .hero{grid-template-columns:13rem 1fr;gap:2rem;align-items:center}
-  .hero img{width:13rem;height:13rem}
+  .hero img{width:13rem}
   .grid{grid-template-columns:1fr 1fr}
   .timeline>li{display:grid;grid-template-columns:10rem 1fr;gap:1rem}
   .skills{display:grid;grid-template-columns:12rem 1fr;gap:.5rem 1rem}.skills dt{margin:0}
