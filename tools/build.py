@@ -84,7 +84,7 @@ SKILLS = [
  ("Data", ("PostgreSQL","Airflow","Redis","Oracle")),
  ("Security and network", ("Nginx","Squid","TLS/PKI","LDAP / AD","Entra ID","Vault")),
  ("Cloud and virtual", ("GCP","Azure","AWS","VMware","Nutanix","Hyper-V")),
- ("Monitoring", ("Zabbix","PRTG","NetBox","Snipe-IT")),
+ ("Monitoring and inventory", ("Zabbix","PRTG","NetBox","Snipe-IT")),
  ("Embedded (own projects)", ("C","ESP32","ESP8266")),
 ]
 
