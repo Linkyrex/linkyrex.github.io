@@ -18,7 +18,15 @@ ICONS = {
  "Podman":("podman","#892ca0"),"ESP32":("espressif","#e7352c"),"ESP8266":("espressif","#e7352c"),
 }
 
+APPS = {"Zabbix":"zabbix","NetBox":"netbox","Snipe-IT":"snipe-it","PRTG":"prtg","Sophos":"sophos","Oracle":"oracle","Nutanix":"nutanix",
+ "Frigate":"frigate","Home Assistant":"home-assistant","n8n":"n8n","NocoDB":"nocodb","Uptime Kuma":"uptime-kuma","Metabase":"metabase",
+ "Tailscale":"tailscale","Glance":"glance","Dufs":"dufs","Unbound":"unbound","Celery":"celery","Speedtest Tracker":"speedtest-tracker","WUD":"whats-up-docker"}
+ASSETS = Path(__file__).resolve().parent.parent / "assets"
+
 def icon(name):
+    if name in APPS:
+        f = next(ASSETS.glob(f"apps/{APPS[name]}.*"))
+        return f'<img class="app" src="assets/apps/{f.name}" width="18" height="18" alt="">'
     if name not in ICONS:
         return ""
     f, c = ICONS[name]
@@ -29,7 +37,7 @@ def chips(*names):
 
 # (company chips, title, one line, tech, details, links)
 JOB = [(('Red Hat', 'Commerzbank'), 'RHEL 7 to 8 at bank scale', 'Automated migration under BaFin and GDPR rules.', ('Ansible', 'GCP', 'Azure', 'VMware'), [('Problem', 'A bank’s servers had to move to a new major release.'), ('Built', 'Ansible automation for the migration, and automated provisioning on GCP, Azure and VMware.'), ('Result', '3,000 servers migrated from RHEL 7 to 8.')], ''),
- ((), 'CI/CD for every application', 'Critical infrastructure. Apps built and deployed from Git and variables.', ('Git', 'Gitea', 'Ansible Automation Platform', 'Jenkins', 'Docker Compose', 'Ansible Vault'), [('Built', 'Pipelines for each application: images and configuration are built from the repository and per-environment variables, then deployed by Ansible.'), ('Flow', 'A merge to stage or main triggers the deployment through a webhook. Separate variables and vaults for each project and environment.'), ('Secrets', 'Git deploy keys injected through a custom credential type. Private Python packages pulled with BuildKit secrets.')], ''),
+ ((), 'CI/CD for every application', 'Critical infrastructure. Apps built and deployed from Git and variables.', ('Airflow', 'Zabbix', 'NetBox', 'Gitea', 'Snipe-IT', 'Git', 'Ansible Automation Platform', 'Jenkins', 'Docker Compose', 'Ansible Vault'), [('Built', 'Pipelines for Airflow, Zabbix, NetBox, Gitea, Snipe-IT and the other applications: images and configuration are built from the repository and per-environment variables, then deployed by Ansible.'), ('Flow', 'A merge to stage or main triggers the deployment through a webhook. Separate variables and vaults for each project and environment.'), ('Secrets', 'Git deploy keys injected through a custom credential type. Private Python packages pulled with BuildKit secrets.')], ''),
  ((), 'Automated backup and restore for PowerOn', 'The distribution management system (ADMS) of an electricity network.', ('Ansible', 'Oracle', 'Linux'), [('Built', 'Backup of PowerOn automated with Ansible, with verification of the backups.'), ('Restore', 'Restore automated with Ansible as well.')], ''),
  ((), 'Several Airflow projects per host', 'Critical infrastructure.', ('Ansible', 'Airflow', 'Docker'), [('Problem', 'The deployment allowed one project per environment. A second one would have overwritten the first one’s containers and database volume.'), ('Built', 'Separate names, ports, volumes and variables per project, with a port conflict check before every deployment.'), ('Decision', 'Keep all existing names, so the running project did not have to move.'), ('Result', 'Merged. Rendered templates for the existing project stayed byte-identical.')], ''),
  ((), 'Safe access to an isolated zone', 'Deny by default, verified TLS.', ('Nginx', 'Squid', 'TLS/PKI'), [('Problem', 'A monitoring system in an isolated zone needed HTTPS access from the corporate network and limited access outbound.'), ('Built', 'An Nginx reverse proxy with verified TLS backends and a Squid outbound proxy.'), ('Decision', 'Deny by default. Squid only reaches hosts and domains on an allowlist.'), ('Result', 'HTTPS access confirmed working and the deny rule tested.')], ''),
@@ -75,7 +83,10 @@ SKILLS = [
  ("Data", ("PostgreSQL","Airflow","Redis","Oracle")),
  ("Security and network", ("Nginx","Squid","TLS/PKI","LDAP / AD","Entra ID","Vault")),
  ("Cloud and virtual", ("GCP","Azure","AWS","VMware","Nutanix","Hyper-V")),
- ("Monitoring and inventory", ("Zabbix","PRTG","NetBox","Snipe-IT")),
+ ("Monitoring", ("Zabbix","PRTG")),
+ ("Applications at work", ("Airflow","Zabbix","NetBox","Gitea","Snipe-IT","Jenkins","Ansible Automation Platform","Vault","Nginx","Squid","PostgreSQL","Redis","Celery","PowerOn","Oracle","NinjaOne","Sophos","PRTG")),
+ ("Integrations", ("Accelo","Xero","IT Quoter")),
+ ("Homelab", ("Home Assistant","Frigate","n8n","NocoDB","Metabase","Uptime Kuma","Glance","Dufs","Unbound","Tailscale","Speedtest Tracker","WUD")),
  ("Embedded (own projects)", ("C","ESP32","ESP8266")),
 ]
 

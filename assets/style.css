@@ -62,3 +62,6 @@ summary{cursor:pointer;color:var(--accent);font-weight:600}
 hr{border:0;border-top:3px solid var(--accent);margin:3.5rem auto 0;width:6rem}
 .logo.dmg{background:#000}
 @media (min-width:44rem){.grid article:last-child:nth-child(even){grid-column:1/-1}}
+.app{width:1.1em;height:1.1em;object-fit:contain;flex:none}
+:root[data-theme=dark] .app{filter:drop-shadow(0 0 1px #fff8)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .app{filter:drop-shadow(0 0 1px #fff8)}}
