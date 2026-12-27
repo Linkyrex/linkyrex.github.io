@@ -13,7 +13,9 @@ ICONS = {
  "PostgreSQL":("postgresql","#4169e1"),"Airflow":("apacheairflow","#017cee"),"Redis":("redis","#d82c20"),
  "Nginx":("nginx","#009639"),"TLS/PKI":("letsencrypt","#1f5f99"),"Vault":("vault","#8a6d00"),
  "GCP":("googlecloud","#4285f4"),"RHEL":("redhat","#ee0000"),"Nutanix":("nutanix","#024da1"),
- "C":("c","#5c6bc0"),"PSP":("playstation","#0070d1"),"MCP":("modelcontextprotocol","#777777"),
+ "C":("c","#5c6bc0"),"Azure":("microsoftazure","#0078d4"),"AWS":("amazonaws","#c77700"),"LinkedIn":("linkedin","#0a66c2"),"PSP":("playstation","#0070d1"),"MCP":("modelcontextprotocol","#777777"),
+ "Ansible Automation Platform":("ansible","#ee0000"),"Ansible Vault":("ansible","#ee0000"),"Docker Compose":("docker","#2496ed"),
+ "Podman":("podman","#892ca0"),"ESP32":("espressif","#e7352c"),"ESP8266":("espressif","#e7352c"),
 }
 
 def icon(name):
@@ -66,19 +68,24 @@ MONTHS = ["02/2024 – 12/2026","01/2024 – 02/2024","09/2019 – 11/2023","09/
 def job(i, j):
     _, logo, company, role, line = j
     extra = chips("Commerzbank", "Fiducia &amp; GAD", "Bosch") if logo == "Red Hat" else ""
-    mark = icon(logo) if logo else f"<small>{company.split()[0]}</small>"
-    return (f'<li><span class="mark">{mark}</span><div><p class="when">{MONTHS[i]}</p><h3>{company}</h3>'
+    file = {0: "cns", 3: "emenes"}.get(i)
+    if file:
+        tag = f'<p><span class="logo {file}"><img src="assets/logos/{file}.svg" alt=""></span></p>'
+    else:
+        tag = chips("Red Hat") if logo == "Red Hat" else ""
+    return (f'<li><div>{tag}<p class="when">{MONTHS[i]}</p><h3>{company}</h3>'
             f'<p><b>{role}</b></p>' + ('<ul class="points">' + ''.join(f'<li>{x}</li>' for x in line) + '</ul>' if line else '') + extra + "</div></li>")
 
 SKILLS = [
  ("Linux", ("RHEL","Rocky Linux","Debian")),
- ("Automation", ("Ansible","Python","Bash")),
- ("Containers", ("Docker","OpenShift","Kubernetes")),
+ ("Automation", ("Ansible","Ansible Automation Platform","Ansible Vault","Python","Bash")),
+ ("Containers", ("Docker","Docker Compose","Podman","OpenShift","Kubernetes")),
  ("CI/CD and Git", ("GitLab","Jenkins","Gitea","GitHub Actions")),
- ("Data", ("PostgreSQL","Airflow","Redis")),
+ ("Data", ("PostgreSQL","Airflow","Redis","Oracle")),
  ("Security and network", ("Nginx","Squid","TLS/PKI","LDAP / AD","Entra ID","Vault")),
- ("Cloud and virtual", ("GCP","Azure","AWS","VMware","Nutanix")),
- ("Monitoring", ("Zabbix","PRTG")),
+ ("Cloud and virtual", ("GCP","Azure","AWS","VMware","Nutanix","Hyper-V")),
+ ("Monitoring", ("Zabbix","PRTG","NetBox","Snipe-IT")),
+ ("Embedded (own projects)", ("C","ESP32","ESP8266")),
 ]
 
 TITLE = "Tobias Allmendinger – Linux, DevOps and Automation Engineer"
@@ -121,7 +128,7 @@ page = f'''<!doctype html>
       <li><a class="primary" href="assets/CV_Tobias_Allmendinger.pdf" download>Download CV</a></li>
       <li><a href="mailto:tobiall@hotmail.de">Email me</a></li>
       <li><a href="https://github.com/Linkyrex">{icon("GitHub")}GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/tobiasallmendinger">LinkedIn</a></li>
+      <li><a href="https://www.linkedin.com/in/tobiasallmendinger">{icon("LinkedIn")}LinkedIn</a></li>
     </ul>
   </div>
 </section>
