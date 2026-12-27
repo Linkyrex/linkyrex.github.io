@@ -14,6 +14,7 @@ ICONS = {
  "Nginx":("nginx","#009639"),"TLS/PKI":("letsencrypt","#1f5f99"),"Vault":("vault","#8a6d00"),
  "GCP":("googlecloud","#4285f4"),"RHEL":("redhat","#ee0000"),"Nutanix":("nutanix","#024da1"),
  "C":("c","#5c6bc0"),"Azure":("microsoftazure","#0078d4"),"AWS":("amazonaws","#c77700"),"LinkedIn":("linkedin","#0a66c2"),"PSP":("playstation","#0070d1"),"MCP":("modelcontextprotocol","#777777"),
+ "TypeScript":("typescript","#3178c6"),"React":("react","#087ea4"),"pnpm":("pnpm","#c77700"),"Express":("express","#777777"),
  "Ansible Automation Platform":("ansible","#ee0000"),"Ansible Vault":("ansible","#ee0000"),"Docker Compose":("docker","#2496ed"),
  "Podman":("podman","#892ca0"),"ESP32":("espressif","#e7352c"),"ESP8266":("espressif","#e7352c"),
 }
@@ -45,7 +46,8 @@ JOB = [(('Red Hat', 'Commerzbank'), 'RHEL 7 to 8 at bank scale', 'Automated migr
 
 OWN = [((), 'Cross-architecture porting: ARM to MIPS', 'Handheld C code bases recompiled natively for the PSP. No emulation.', ('C', 'PSP', 'Docker', 'GitHub Actions'), [('Target', 'Source hardware is ARM7TDMI with a tile-based PPU. Target is the MIPS Allegrex with its own Graphics Engine, memory map and fault behaviour.'), ('Platform layer', 'PPU rendering remapped to the Graphics Engine (4-bit palettised textures, alpha channel as stencil), with a software renderer as reference. Audio, input, timing and save handling. Kernel-mode PRX plugins.'), ('Memory map', 'Source cartridge addresses collide with the PSP user load address, so the binary is relinked above them.'), ('Verification', 'PPSSPP patched to trap unaligned access and FPU exceptions like real hardware, plus scripted regression runs and GPU-to-software frame comparison.'), ('Result', '60 fps full screen on a PSP-3000 (sharp and raw filters). CI builds and tagged releases. Built with AI coding agents.')], '<a href="https://github.com/Linkyrex/minish-cap-psp">Port A</a><a href="https://github.com/Linkyrex/pmd-red-psp">Port B</a><a href="https://github.com/Linkyrex/firered-psp-extras">Patch set</a><a href="https://github.com/Linkyrex/mh3-icon-swap">Kernel plugin</a>'),
  ((), 'Long-term memory for AI agents', 'Own project. One database for every session.', ('PostgreSQL', 'MCP', 'Docker'), [('Problem', 'AI assistants forget between sessions, and notes kept on one machine do not follow you.'), ('Built', 'A PostgreSQL database that assistants read and write through the Model Context Protocol, with hourly backups.'), ('Decision', 'One database as the source of truth, instead of note files on each machine.'), ('Result', 'I use it daily as my worklog across sessions.')], '<a href="https://github.com/Linkyrex/mindmap">Code on GitHub</a>'),
- ((), 'YouTube Unstick for Safari', 'Reloads stuck videos at the same position.', (), [('Built', 'A small Safari extension with no network requests and no data collection.'), ('Decision', 'At most 3 reloads per video in 2 minutes, so it cannot loop. MIT.')], '<a href="https://github.com/Linkyrex/youtube-unstick-safari">Code on GitHub</a>')]
+ ((), 'API Explorer', '32 public APIs, live requests from the browser.', ('TypeScript', 'React', 'pnpm', 'GitHub Actions'), [('Built', 'A TypeScript monorepo with a React front end that calls public APIs without keys and shows the JSON response.'), ('Delivery', 'Built and deployed to GitHub Pages by a GitHub Actions workflow.')], '<a href="https://linkyrex.github.io/Api-Showcase-Hub/">Live demo</a><a href="https://github.com/Linkyrex/Api-Showcase-Hub">Code</a>'),
+ ((), 'Thai gold price dashboard', 'Live baht-gold price from international market data.', ('TypeScript', 'React', 'Express', 'PostgreSQL'), [('Built', 'An Express API and a React chart dashboard with price history over selectable ranges.'), ('Conversion', 'Converts the XAU spot price and the USD/THB rate into the price of 1 baht of Thai ornament gold (15.244 g, 96.5% purity).'), ('Caching', 'External APIs are cached in memory, so refreshes do not hammer them.')], '<a href="https://github.com/Linkyrex/bhat-check">Code</a>')]
 
 def card(who, title, line, tech, details, links):
     who_html = chips(*who) if who else ""
@@ -146,7 +148,6 @@ page = f'''<!doctype html>
   <h2 id="os-h">Open source and own projects</h2>
   <div class="grid">{"".join(card(*w) for w in OWN)}</div>
   <p class="more">Upstream: <a href="https://github.com/Xowie89/The-farmer-was-replaced/pull/1">merged pull request</a> · <a href="https://github.com/go-gitea/gitea/issues/31304">bug report to Gitea</a></p>
-  <p class="more">More: <a href="https://github.com/Linkyrex/Api-Showcase-Hub">Api-Showcase-Hub</a> · <a href="https://github.com/Linkyrex/bhat-check">bhat-check</a></p>
   <p class="fine">Porting repositories contain no ROMs or game assets.</p>
 </section>
 
