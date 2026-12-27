@@ -21,27 +21,22 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar wrap">
-  <nav aria-label="Sections">
-    <a href="#work">Work</a>
-    <a href="#experience">Experience</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
-  </nav>
+  <nav aria-label="Sections"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
   <button id="theme" type="button" aria-label="Switch colour theme" style="visibility:hidden">◐</button>
 </header>
-
 <main id="main" class="wrap">
 <section class="hero">
   <img src="assets/photo.jpg" width="420" height="560" fetchpriority="high" alt="Portrait of Tobias Allmendinger">
   <div>
     <h1>Tobias Allmendinger</h1>
     <p class="role">Senior Linux, DevOps and Automation Engineer</p>
-    <p>I automate and run Linux infrastructure with Ansible, containers and CI/CD, mostly in banking and critical infrastructure.</p>
-    <p class="meta">Former Red Hat consultant · Remote from Thailand (UTC+7) · German (native), English (fluent)</p>
+    <p>I automate and run Linux infrastructure.</p>
+    <ul class="chips"><li><i class="ic" aria-hidden="true" style="--i:url(icons/redhat.svg);--c:#ee0000"></i>Red Hat</li><li><i class="ic" aria-hidden="true" style="--i:url(icons/ansible.svg);--c:#ee0000"></i>Ansible</li><li><i class="ic" aria-hidden="true" style="--i:url(icons/docker.svg);--c:#2496ed"></i>Docker</li><li><i class="ic" aria-hidden="true" style="--i:url(icons/kubernetes.svg);--c:#326ce5"></i>Kubernetes</li></ul>
+    <p class="meta">Ex Red Hat · Remote, Thailand (UTC+7) · German, English</p>
     <ul class="actions">
       <li><a class="primary" href="assets/CV_Tobias_Allmendinger.pdf" download>Download CV</a></li>
       <li><a href="mailto:tobiall@hotmail.de">Email me</a></li>
-      <li><a href="https://github.com/Linkyrex">GitHub</a></li>
+      <li><a href="https://github.com/Linkyrex"><i class="ic" aria-hidden="true" style="--i:url(icons/github.svg);--c:#586069"></i>GitHub</a></li>
       <li><a href="https://www.linkedin.com/in/tobiasallmendinger">LinkedIn</a></li>
     </ul>
   </div>
@@ -49,130 +44,33 @@
 
 <section id="work" aria-labelledby="work-h">
   <h2 id="work-h">Selected work</h2>
-  <div class="grid">
-
-    <article>
-      <p class="tag">Red Hat · Commerzbank</p>
-      <h3>3,000 servers from RHEL 7 to 8</h3>
-      <dl>
-        <dt>Problem</dt><dd>A bank’s server estate had to move to a new major release, under BaFin and GDPR requirements.</dd>
-        <dt>Built</dt><dd>Ansible automation for the migration, and automated provisioning on GCP, Azure and VMware.</dd>
-        <dt>Result</dt><dd>3,000 servers migrated from RHEL 7 to 8.</dd>
-      </dl>
-    </article>
-
-    <article>
-      <p class="tag">Critical infrastructure · Ansible, Docker, Airflow</p>
-      <h3>Several Airflow projects on one host</h3>
-      <dl>
-        <dt>Problem</dt><dd>The deployment allowed one project per environment. A second one would have overwritten the first one’s containers and database volume.</dd>
-        <dt>Built</dt><dd>Separate names, ports, volumes and variables per project, with a port conflict check before every deployment.</dd>
-        <dt>Decision</dt><dd>Keep all existing names, so the running project did not have to move.</dd>
-        <dt>Result</dt><dd>Merged. Rendered templates for the existing project stayed byte-identical.</dd>
-      </dl>
-    </article>
-
-    <article>
-      <p class="tag">Critical infrastructure · Nginx, Squid, TLS</p>
-      <h3>Controlled access to an isolated network zone</h3>
-      <dl>
-        <dt>Problem</dt><dd>A monitoring system in an isolated zone needed HTTPS access from the corporate network and limited access outbound.</dd>
-        <dt>Built</dt><dd>An Nginx reverse proxy with verified TLS backends and a Squid outbound proxy.</dd>
-        <dt>Decision</dt><dd>Deny by default. Squid only reaches hosts and domains on an allowlist.</dd>
-        <dt>Result</dt><dd>HTTPS access confirmed working and the deny rule tested.</dd>
-      </dl>
-    </article>
-
-    <article>
-      <p class="tag">Production operations · PostgreSQL, Airflow</p>
-      <h3>Freeing a full disk without stopping the service</h3>
-      <dl>
-        <dt>Problem</dt><dd>A production host was close to a full disk, and 30 days of logs had to stay available.</dd>
-        <dt>Built</dt><dd>An online cleanup: old system logs compressed, old database rows deleted in weekly chunks.</dd>
-        <dt>Decision</dt><dd>No truncate. Chunked deletes were the lower-risk method.</dd>
-        <dt>Result</dt><dd>Disk usage down from 93% to 78%. Services kept running.</dd>
-      </dl>
-    </article>
-
-    <article>
-      <p class="tag">Own project · C, PSP toolchain, Docker</p>
-      <h3>Native PSP ports of Game Boy Advance games</h3>
-      <dl>
-        <dt>Problem</dt><dd>Run a decompiled GBA game on the PSP’s own processor, without an emulator.</dd>
-        <dt>Built</dt><dd>PSP ports of The Minish Cap and Pokémon Mystery Dungeon, on top of community decompilation and port projects, using AI coding agents.</dd>
-        <dt>Decision</dt><dd>Make the PSP emulator as strict as the hardware, so crashes show up in automated tests.</dd>
-        <dt>Result</dt><dd>Minish Cap runs full screen at 60 frames per second on a PSP-3000 with the sharp and raw filters.</dd>
-      </dl>
-      <p class="links"><a href="https://github.com/Linkyrex/minish-cap-psp">Minish Cap port</a> <a href="https://github.com/Linkyrex/pmd-red-psp">Mystery Dungeon port</a></p>
-      <p class="fine">No ROMs are included: players use their own copy. Not affiliated with Nintendo or other rights holders.</p>
-    </article>
-
-    <article>
-      <p class="tag">Own project · PostgreSQL, MCP, Docker Compose</p>
-      <h3>Long-term memory for AI assistants</h3>
-      <dl>
-        <dt>Problem</dt><dd>AI assistants forget between sessions, and notes kept on one machine do not follow you.</dd>
-        <dt>Built</dt><dd>A PostgreSQL database that assistants read and write through the Model Context Protocol, with hourly backups.</dd>
-        <dt>Decision</dt><dd>One database as the source of truth, instead of note files on each machine.</dd>
-        <dt>Result</dt><dd>I use it daily as my worklog across sessions.</dd>
-      </dl>
-      <p class="links"><a href="https://github.com/Linkyrex/mindmap">Source on GitHub</a></p>
-    </article>
-  </div>
-
-  <h3 class="more">More on GitHub</h3>
-  <ul>
-    <li><a href="https://github.com/Linkyrex/youtube-unstick-safari">youtube-unstick-safari</a>: Safari extension that reloads a stuck video at the same position, with a limit to prevent reload loops.</li>
-    <li><a href="https://github.com/Linkyrex/firered-psp-extras">firered-psp-extras</a>: patch with autosave and picture filters for a community PSP port.</li>
-    <li><a href="https://github.com/Linkyrex/mh3-icon-swap">mh3-icon-swap</a>: small PSP plugin that fixes button prompts in memory.</li>
-  </ul>
+  <div class="grid"><article><svg class="art" viewBox="0 0 320 96" aria-hidden="true"><rect class="" x="16" y="12" width="64" height="20" rx="5"/><circle cx="27" cy="22" r="3"/><rect class="" x="16" y="38" width="64" height="20" rx="5"/><circle cx="27" cy="48" r="3"/><rect class="" x="16" y="64" width="64" height="20" rx="5"/><circle cx="27" cy="74" r="3"/><path d="M100 48h34m-9-8 9 8-9 8"/><text class="big" x="194" y="58" text-anchor="middle">3,000</text><text class="" x="194" y="78" text-anchor="middle">servers</text><rect class="on" x="250" y="30" width="56" height="36" rx="5"/><text class="inv" x="278" y="54" text-anchor="middle">8</text></svg><ul class="chips"><li><i class="ic" aria-hidden="true" style="--i:url(icons/redhat.svg);--c:#ee0000"></i>Red Hat</li><li><i class="ic" aria-hidden="true" style="--i:url(icons/commerzbank.svg);--c:#b8900a"></i>Commerzbank</li></ul><h3>RHEL 7 to 8 at bank scale</h3><p>Automated migration under BaFin and GDPR rules.</p><ul class="chips"><li><i class="ic" aria-hidden="true" style="--i:url(icons/ansible.svg);--c:#ee0000"></i>Ansible</li><li><i class="ic" aria-hidden="true" style="--i:url(icons/googlecloud.svg);--c:#4285f4"></i>GCP</li><li>Azure</li><li>VMware</li></ul><details><summary>How</summary><dl><dt>Problem</dt><dd>A bank’s servers had to move to a new major release.</dd><dt>Built</dt><dd>Migration automation and automated provisioning.</dd><dt>Result</dt><dd>3,000 servers migrated.</dd></dl></details></article><article><svg class="art" viewBox="0 0 320 96" aria-hidden="true"><rect class="" x="16" y="14" width="82" height="56" rx="5"/><rect class="on" x="26" y="24" width="62" height="12" rx="5"/><rect class="on" x="26" y="44" width="62" height="12" rx="5"/><text class="" x="57" y="88" text-anchor="middle">project A</text><rect class="" x="119" y="14" width="82" height="56" rx="5"/><rect class="on" x="129" y="24" width="62" height="12" rx="5"/><rect class="on" x="129" y="44" width="62" height="12" rx="5"/><text class="" x="160" y="88" text-anchor="middle">project B</text><rect class="" x="222" y="14" width="82" height="56" rx="5"/><rect class="on" x="232" y="24" width="62" height="12" rx="5"/><rect class="on" x="232" y="44" width="62" height="12" rx="5"/><text class="" x="263" y="88" text-anchor="middle">project C</text></svg><h3>Several Airflow projects per host</h3><p>Critical infrastructure. No collisions, no moves.</p><ul class="chips"><li><i class="ic" aria-hidden="true" style="--i:url(icons/ansible.svg);--c:#ee0000"></i>Ansible</li><li><i class="ic" aria-hidden="true" style="--i:url(icons/apacheairflow.svg);--c:#017cee"></i>Airflow</li><li><i class="ic" aria-hidden="true" style="--i:url(icons/docker.svg);--c:#2496ed"></i>Docker</li></ul><details><summary>How</summary><dl><dt>Problem</dt><dd>A second project would have overwritten the first one’s containers and database.</dd><dt>Built</dt><dd>Separate names, ports and volumes, plus a port check before deployment.</dd><dt>Decision</dt><dd>Keep existing names.</dd><dt>Result</dt><dd>Merged. Existing templates stayed byte-identical.</dd></dl></details></article><article><svg class="art" viewBox="0 0 320 96" aria-hidden="true"><rect class="" x="8" y="26" width="72" height="44" rx="5"/><text class="" x="48" y="53" text-anchor="middle">office</text><path d="M88 48h34m-9-8 9 8-9 8"/><path class="on" d="M160 12l34 12v24c0 20-14 32-34 38-20-6-34-18-34-38V24z"/><path class="tick" d="M146 48l10 10 18-20"/><path d="M198 48h34m-9-8 9 8-9 8"/><rect class="" x="240" y="26" width="72" height="44" rx="5"/><text class="" x="276" y="53" text-anchor="middle">isolated</text></svg><h3>Safe access to an isolated zone</h3><p>Deny by default, verified TLS.</p><ul class="chips"><li><i class="ic" aria-hidden="true" style="--i:url(icons/nginx.svg);--c:#009639"></i>Nginx</li><li>Squid</li><li><i class="ic" aria-hidden="true" style="--i:url(icons/letsencrypt.svg);--c:#1f5f99"></i>TLS/PKI</li></ul><details><summary>How</summary><dl><dt>Problem</dt><dd>A monitoring system needed HTTPS in and limited access out.</dd><dt>Built</dt><dd>Reverse proxy and outbound proxy.</dd><dt>Decision</dt><dd>Allow only listed hosts and domains.</dd><dt>Result</dt><dd>HTTPS confirmed, deny rule tested.</dd></dl></details></article><article><svg class="art" viewBox="0 0 320 96" aria-hidden="true"><text class="big dim" x="62" y="52" text-anchor="middle">93%</text><text class="" x="62" y="74" text-anchor="middle">before</text><path d="M143 48h34m-9-8 9 8-9 8"/><text class="big" x="258" y="52" text-anchor="middle">78%</text><text class="" x="258" y="74" text-anchor="middle">after</text></svg><h3>Full disk fixed while running</h3><p>Production cleanup without stopping services.</p><ul class="chips"><li><i class="ic" aria-hidden="true" style="--i:url(icons/postgresql.svg);--c:#4169e1"></i>PostgreSQL</li><li><i class="ic" aria-hidden="true" style="--i:url(icons/apacheairflow.svg);--c:#017cee"></i>Airflow</li><li><i class="ic" aria-hidden="true" style="--i:url(icons/linux.svg);--c:#b58900"></i>Linux</li></ul><details><summary>How</summary><dl><dt>Problem</dt><dd>Disk almost full, 30 days of logs had to stay.</dd><dt>Built</dt><dd>Compressed old logs, deleted old rows in weekly chunks.</dd><dt>Decision</dt><dd>No truncate: chunks were lower risk.</dd></dl></details></article><article><svg class="art" viewBox="0 0 320 96" aria-hidden="true"><rect class="" x="72" y="10" width="176" height="76" rx="5"/><rect class="on" x="114" y="20" width="92" height="52" rx="5"/><path d="M93 38v18m-9-9h18"/><circle cx="227" cy="38" r="5"/><circle cx="227" cy="58" r="5"/><text class="inv" x="160" y="52" text-anchor="middle">60 fps</text></svg><h3>GBA games running natively on PSP</h3><p>Own project. Low-level C, tested on real hardware.</p><ul class="chips"><li><i class="ic" aria-hidden="true" style="--i:url(icons/c.svg);--c:#5c6bc0"></i>C</li><li><i class="ic" aria-hidden="true" style="--i:url(icons/playstation.svg);--c:#0070d1"></i>PSP</li><li><i class="ic" aria-hidden="true" style="--i:url(icons/docker.svg);--c:#2496ed"></i>Docker</li></ul><details><summary>How</summary><dl><dt>Problem</dt><dd>Run decompiled games without an emulator.</dd><dt>Built</dt><dd>Ports on top of community projects, with AI coding agents.</dd><dt>Decision</dt><dd>Make the test emulator as strict as the hardware.</dd><dt>Result</dt><dd>Minish Cap: 60 fps full screen on a PSP-3000 (sharp and raw filters).</dd><dt>Note</dt><dd>No ROMs included. Not affiliated with Nintendo or other rights holders.</dd></dl></details><p class="links"><a href="https://github.com/Linkyrex/minish-cap-psp">Minish Cap</a> <a href="https://github.com/Linkyrex/pmd-red-psp">Mystery Dungeon</a></p></article><article><svg class="art" viewBox="0 0 320 96" aria-hidden="true"><rect class="" x="14" y="30" width="70" height="36" rx="5"/><text class="" x="49" y="53" text-anchor="middle">agent</text><path d="M90 48h38m-9-8 9 8-9 8M100 40l-9 8 9 8"/><path class="on" d="M134 26c0-16 52-16 52 0v44c0 16-52 16-52 0z"/><path class="tick" d="M134 26c0 14 52 14 52 0M134 48c0 14 52 14 52 0"/><path d="M192 48h38m-9-8 9 8-9 8M202 40l-9 8 9 8"/><rect class="" x="236" y="30" width="70" height="36" rx="5"/><text class="" x="271" y="53" text-anchor="middle">agent</text></svg><h3>Long-term memory for AI agents</h3><p>Own project. One database for every session.</p><ul class="chips"><li><i class="ic" aria-hidden="true" style="--i:url(icons/postgresql.svg);--c:#4169e1"></i>PostgreSQL</li><li><i class="ic" aria-hidden="true" style="--i:url(icons/modelcontextprotocol.svg);--c:#777777"></i>MCP</li><li><i class="ic" aria-hidden="true" style="--i:url(icons/docker.svg);--c:#2496ed"></i>Docker</li></ul><details><summary>How</summary><dl><dt>Problem</dt><dd>Assistants forget, and local notes do not follow you.</dd><dt>Built</dt><dd>A database they read and write over MCP, with hourly backups.</dd><dt>Decision</dt><dd>One source of truth, not files per machine.</dd><dt>Result</dt><dd>My daily worklog.</dd></dl></details><p class="links"><a href="https://github.com/Linkyrex/mindmap">Source</a></p></article></div>
+  <p class="more">More: <a href="https://github.com/Linkyrex/youtube-unstick-safari">YouTube fix for Safari</a> · <a href="https://github.com/Linkyrex/firered-psp-extras">FireRed PSP extras</a> · <a href="https://github.com/Linkyrex/mh3-icon-swap">MH3 button plugin</a></p>
 </section>
 
 <section aria-labelledby="ai-h">
   <h2 id="ai-h">How I work with AI coding agents</h2>
-  <p>I use them every day. They draft code and search faster than I can. I stay responsible for the result: I review the changes, test them, and check behaviour on the real system before I call it done.</p>
+  <ol class="steps"><li><b>1</b>Agent drafts</li><li><b>2</b>I review</li><li><b>3</b>I test on the real system</li></ol>
 </section>
 
 <section id="experience" aria-labelledby="exp-h">
   <h2 id="exp-h">Experience</h2>
-  <ol class="timeline">
-    <li><p class="when">02/2024 – 12/2026</p><div><h3>Senior Software Integrator and Automation Expert</h3><p class="org">Computer &amp; Network Solutions Ltd, New Zealand · freelance, remote</p>
-      <ul><li>Ran RHEL, Rocky and Debian systems for an electricity distributor, including a segmented SCADA environment</li><li>Built Ansible deployments for containerized Airflow and PostgreSQL, started from Git</li><li>Found a production database missing from nightly backups and a script that reported success after failed dumps</li><li>Set up Gitea, Zabbix, NetBox and Snipe-IT with backup, documentation and runbooks</li></ul></div></li>
-    <li><p class="when">01/2024 – 02/2024</p><div><h3>DevOps Engineer</h3><p class="org">THIS IS! Digital Media Group, Bangkok · freelance, remote</p>
-      <ul><li>Maintained Jenkins pipelines and container deployments with Docker and Kubernetes on Azure</li></ul></div></li>
-    <li><p class="when">09/2019 – 11/2023</p><div><h3>IT Consultant</h3><p class="org">Red Hat, Munich</p>
-      <ul><li>Commerzbank: migrated 3,000 servers from RHEL 7 to 8 with Ansible; automated provisioning on GCP, Azure and VMware</li><li>Fiducia &amp; GAD: infrastructure as code with Ansible for a large OpenShift environment</li><li>Bosch: infrastructure as code with Ansible and OpenShift for hybrid cloud</li></ul></div></li>
-    <li><p class="when">09/2016 – 02/2017</p><div><h3>Postproduction Trainee</h3><p class="org">emenes GmbH · internship</p></div></li>
-    <li><p class="when">2014 – 2016</p><div><h3>Technical Support, ISP</h3><p class="org">DIG GmbH</p></div></li>
-  </ol>
-  <h3>Education and certificates</h3>
-  <ul>
-    <li>B.Sc. Computer Science in Media, Hochschule Furtwangen University, 2015 – 2019</li>
-    <li>HackerRank, 2023: Go (Intermediate), REST API (Intermediate)</li>
-  </ul>
+  <ol class="timeline"><li><span class="mark"><i class="ic" aria-hidden="true" style="--i:url(icons/linux.svg);--c:#b58900"></i></span><div><p class="when">02/2024 – 12/2026</p><h3>Computer &amp; Network Solutions, New Zealand</h3><p><b>Senior Software Integrator and Automation Expert</b></p><p class="org">Linux, Ansible and containers for an electricity distributor</p></div></li><li><span class="mark"><i class="ic" aria-hidden="true" style="--i:url(icons/jenkins.svg);--c:#d24939"></i></span><div><p class="when">01/2024 – 02/2024</p><h3>THIS IS! Digital Media Group, Bangkok</h3><p><b>DevOps Engineer</b></p><p class="org">Jenkins, Docker and Kubernetes on Azure</p></div></li><li><span class="mark"><i class="ic" aria-hidden="true" style="--i:url(icons/redhat.svg);--c:#ee0000"></i></span><div><p class="when">09/2019 – 11/2023</p><h3>Red Hat, Munich</h3><p><b>IT Consultant</b></p><p class="org">Ansible and OpenShift for banking and industry</p><ul class="chips"><li><i class="ic" aria-hidden="true" style="--i:url(icons/commerzbank.svg);--c:#b8900a"></i>Commerzbank</li><li>Fiducia &amp; GAD</li><li><i class="ic" aria-hidden="true" style="--i:url(icons/bosch.svg);--c:#ea0016"></i>Bosch</li></ul></div></li><li><span class="mark"><small>emenes</small></span><div><p class="when">09/2016 – 02/2017</p><h3>emenes GmbH</h3><p><b>Postproduction Trainee</b></p><p class="org">Internship</p></div></li><li><span class="mark"><small>DIG</small></span><div><p class="when">2014 – 2016</p><h3>DIG GmbH</h3><p><b>Technical Support, ISP</b></p></div></li></ol>
+  <p><b>B.Sc. Computer Science in Media</b>, Hochschule Furtwangen, 2015 – 2019<br>HackerRank 2023: Go and REST API (Intermediate)</p>
 </section>
 
 <section id="skills" aria-labelledby="skills-h">
   <h2 id="skills-h">Skills</h2>
-  <dl class="skills">
-    <dt>Linux</dt><dd>RHEL, Rocky Linux, Debian</dd>
-    <dt>Automation</dt><dd>Ansible, Ansible Automation Platform, Python, Bash</dd>
-    <dt>Containers</dt><dd>Docker, Docker Compose, OpenShift, Kubernetes</dd>
-    <dt>CI/CD and Git</dt><dd>GitLab, Jenkins, Gitea, GitHub Actions</dd>
-    <dt>Data platforms</dt><dd>PostgreSQL, Apache Airflow, Redis</dd>
-    <dt>Security and network</dt><dd>Nginx, Squid, TLS/PKI, LDAP and Active Directory, Entra ID, HashiCorp Vault</dd>
-    <dt>Cloud and virtual</dt><dd>GCP, Azure, AWS, VMware vSphere, Nutanix AHV</dd>
-    <dt>Monitoring</dt><dd>Zabbix, PRTG</dd>
-  </dl>
+  <dl class="skills"><dt>Linux</dt><dd><ul class="chips"><li><i class="ic" aria-hidden="true" style="--i:url(icons/redhat.svg);--c:#ee0000"></i>RHEL</li><li><i class="ic" aria-hidden="true" style="--i:url(icons/rockylinux.svg);--c:#10b981"></i>Rocky Linux</li><li><i class="ic" aria-hidden="true" style="--i:url(icons/debian.svg);--c:#a81d33"></i>Debian</li></ul></dd><dt>Automation</dt><dd><ul class="chips"><li><i class="ic" aria-hidden="true" style="--i:url(icons/ansible.svg);--c:#ee0000"></i>Ansible</li><li><i class="ic" aria-hidden="true" style="--i:url(icons/python.svg);--c:#3776ab"></i>Python</li><li><i class="ic" aria-hidden="true" style="--i:url(icons/gnubash.svg);--c:#3e8e1e"></i>Bash</li></ul></dd><dt>Containers</dt><dd><ul class="chips"><li><i class="ic" aria-hidden="true" style="--i:url(icons/docker.svg);--c:#2496ed"></i>Docker</li><li><i class="ic" aria-hidden="true" style="--i:url(icons/redhatopenshift.svg);--c:#ee0000"></i>OpenShift</li><li><i class="ic" aria-hidden="true" style="--i:url(icons/kubernetes.svg);--c:#326ce5"></i>Kubernetes</li></ul></dd><dt>CI/CD and Git</dt><dd><ul class="chips"><li><i class="ic" aria-hidden="true" style="--i:url(icons/gitlab.svg);--c:#e2570b"></i>GitLab</li><li><i class="ic" aria-hidden="true" style="--i:url(icons/jenkins.svg);--c:#d24939"></i>Jenkins</li><li><i class="ic" aria-hidden="true" style="--i:url(icons/gitea.svg);--c:#4f8a20"></i>Gitea</li><li><i class="ic" aria-hidden="true" style="--i:url(icons/githubactions.svg);--c:#2088ff"></i>GitHub Actions</li></ul></dd><dt>Data</dt><dd><ul class="chips"><li><i class="ic" aria-hidden="true" style="--i:url(icons/postgresql.svg);--c:#4169e1"></i>PostgreSQL</li><li><i class="ic" aria-hidden="true" style="--i:url(icons/apacheairflow.svg);--c:#017cee"></i>Airflow</li><li><i class="ic" aria-hidden="true" style="--i:url(icons/redis.svg);--c:#d82c20"></i>Redis</li></ul></dd><dt>Security and network</dt><dd><ul class="chips"><li><i class="ic" aria-hidden="true" style="--i:url(icons/nginx.svg);--c:#009639"></i>Nginx</li><li>Squid</li><li><i class="ic" aria-hidden="true" style="--i:url(icons/letsencrypt.svg);--c:#1f5f99"></i>TLS/PKI</li><li>LDAP / AD</li><li>Entra ID</li><li><i class="ic" aria-hidden="true" style="--i:url(icons/vault.svg);--c:#8a6d00"></i>Vault</li></ul></dd><dt>Cloud and virtual</dt><dd><ul class="chips"><li><i class="ic" aria-hidden="true" style="--i:url(icons/googlecloud.svg);--c:#4285f4"></i>GCP</li><li>Azure</li><li>AWS</li><li>VMware</li><li><i class="ic" aria-hidden="true" style="--i:url(icons/nutanix.svg);--c:#024da1"></i>Nutanix</li></ul></dd><dt>Monitoring</dt><dd><ul class="chips"><li>Zabbix</li><li>PRTG</li></ul></dd></dl>
 </section>
 
 <section id="contact" aria-labelledby="contact-h">
   <h2 id="contact-h">Contact</h2>
-  <p>I’m looking for remote Linux, DevOps, automation, platform and support engineering roles.</p>
-  <p><a href="mailto:tobiall@hotmail.de">tobiall@hotmail.de</a></p>
+  <p>Open to remote Linux, DevOps, automation, platform and support roles.</p>
+  <ul class="actions"><li><a class="primary" href="mailto:tobiall@hotmail.de">tobiall@hotmail.de</a></li></ul>
 </section>
 </main>
-<footer class="wrap"><p>© 2026 Tobias Allmendinger</p></footer>
+<footer class="wrap"><p>© 2026 Tobias Allmendinger · Logos belong to their owners.</p></footer>
 <script src="assets/theme.js" defer></script>
 </body>
 </html>

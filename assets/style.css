@@ -43,3 +43,23 @@ footer{color:var(--dim);font-size:.85rem;padding-top:3rem;padding-bottom:2rem}
   .timeline>li{display:grid;grid-template-columns:10rem 1fr;gap:1rem}
   .skills{display:grid;grid-template-columns:12rem 1fr;gap:.5rem 1rem}.skills dt{margin:0}
 }
+.ic{display:inline-block;width:1.1em;height:1.1em;flex:none;background:light-dark(var(--c),color-mix(in srgb,var(--c),#fff 40%));
+  -webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:.6rem 0;padding:0}
+.chips li{display:flex;align-items:center;gap:.35rem;font-size:.85rem;padding:.2rem .6rem;border:1px solid var(--line);border-radius:2rem;background:var(--bg)}
+.actions a .ic{margin-right:.4rem;vertical-align:-.15em}
+.grid article{display:flex;flex-direction:column}.grid article>p{margin:0}.grid details{margin-top:auto;padding-top:.4rem}
+summary{cursor:pointer;color:var(--accent);font-weight:600}
+.grid article>.links{margin-top:.5rem}
+.art{width:100%;height:auto;margin-bottom:.8rem;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.art text{fill:var(--fg);stroke:none;font:600 13px system-ui,sans-serif}
+.art .big{font-size:34px;font-weight:800;fill:var(--accent)}.art .dim{fill:var(--dim)}
+.art .on{fill:var(--accent)}.art .inv{fill:var(--card);font-size:18px;font-weight:800}.art .tick{stroke:var(--card);stroke-width:3}
+.steps{display:flex;flex-wrap:wrap;gap:1rem;list-style:none;padding:0}
+.steps li{display:flex;align-items:center;gap:.6rem;font-weight:600}
+.steps b{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--accent);color:var(--bg)}
+.timeline>li,.timeline>li:is(li){display:grid;grid-template-columns:2.75rem 1fr;gap:1rem}
+.mark{display:grid;place-items:center;width:2.75rem;height:2.75rem;border:1px solid var(--line);border-radius:.6rem;background:var(--card);font-size:1.4rem}
+.timeline h3{margin:0}
+.timeline ul.chips{padding-left:0}
+.mark small{font-size:.6rem;font-weight:800;color:var(--dim);text-transform:uppercase}
