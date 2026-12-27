@@ -88,12 +88,12 @@ page = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{TITLE}</title>
-<meta name="description" content="Remote Linux, DevOps and automation engineer. Ansible, containers, CI/CD. Former Red Hat consultant, based in Thailand (UTC+7).">
+<meta name="description" content="Remote Linux, DevOps and automation engineer. Ansible, containers, CI/CD. IBM / Red Hat alumni, based in Thailand (UTC+7).">
 <link rel="canonical" href="https://linkyrex.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://linkyrex.github.io/">
 <meta property="og:title" content="{TITLE}">
-<meta property="og:description" content="I automate and run Linux infrastructure. Former Red Hat consultant, working remote from Thailand (UTC+7).">
+<meta property="og:description" content="I automate and run Linux infrastructure. IBM / Red Hat alumni, working remote from Thailand (UTC+7).">
 <meta property="og:image" content="https://linkyrex.github.io/assets/social.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -116,7 +116,7 @@ page = f'''<!doctype html>
     <p class="role">Senior Linux, DevOps and Automation Engineer</p>
     <p>I automate and run Linux infrastructure with Ansible, containers and CI/CD, mostly in banking and critical infrastructure.</p>
     {chips("Red Hat","Ansible","Docker","Kubernetes")}
-    <p class="meta">Ex Red Hat · Remote, Thailand (UTC+7) · German, English</p>
+    <p class="meta">IBM / Red Hat alumni · Remote, Thailand (UTC+7) · German, English</p>
     <ul class="actions">
       <li><a class="primary" href="assets/CV_Tobias_Allmendinger.pdf" download>Download CV</a></li>
       <li><a href="mailto:tobiall@hotmail.de">Email me</a></li>

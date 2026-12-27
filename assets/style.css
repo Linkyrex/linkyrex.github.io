@@ -61,3 +61,4 @@ summary{cursor:pointer;color:var(--accent);font-weight:600}
 .logo.cns{background:#1c2126}
 hr{border:0;border-top:3px solid var(--accent);margin:3.5rem auto 0;width:6rem}
 .logo.dmg{background:#000}
+@media (min-width:44rem){.grid article:last-child:nth-child(even){grid-column:1/-1}}
