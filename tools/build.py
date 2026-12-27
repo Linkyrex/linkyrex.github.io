@@ -43,7 +43,6 @@ ART_PROJECTS = art("".join(box(x, 14, 82, 56) + box(x+10, 24, 62, 12, "on") + bo
 ART_PROXY = art(box(8, 26, 72, 44) + text(48, 53, "office") + ARROW(88)
                 + '<path class="on" d="M160 12l34 12v24c0 20-14 32-34 38-20-6-34-18-34-38V24z"/><path class="tick" d="M146 48l10 10 18-20"/>'
                 + ARROW(198) + box(240, 26, 72, 44) + text(276, 53, "isolated"))
-ART_DISK = art(text(62, 52, "93%", "big dim") + text(62, 74, "before") + ARROW(143) + text(258, 52, "78%", "big") + text(258, 74, "after"))
 ART_PSP = art(box(72, 10, 176, 76, "") + box(114, 20, 92, 52, "on") + '<path d="M93 38v18m-9-9h18"/><circle cx="227" cy="38" r="5"/><circle cx="227" cy="58" r="5"/>'
               + text(160, 52, "60 fps", "inv"))
 DB = '<path class="on" d="M134 26c0-16 52-16 52 0v44c0 16-52 16-52 0z"/><path class="tick" d="M134 26c0 14 52 14 52 0M134 48c0 14 52 14 52 0"/>'
@@ -61,9 +60,6 @@ WORK = [
  (ART_PROXY, (), "Safe access to an isolated zone", "Deny by default, verified TLS.",
   ("Nginx","Squid","TLS/PKI"),
   [("Problem","A monitoring system needed HTTPS in and limited access out."),("Built","Reverse proxy and outbound proxy."),("Decision","Allow only listed hosts and domains."),("Result","HTTPS confirmed, deny rule tested.")], ""),
- (ART_DISK, (), "Full disk fixed while running", "Production cleanup without stopping services.",
-  ("PostgreSQL","Airflow","Linux"),
-  [("Problem","Disk almost full, 30 days of logs had to stay."),("Built","Compressed old logs, deleted old rows in weekly chunks."),("Decision","No truncate: chunks were lower risk.")], ""),
  (ART_PSP, (), "GBA games running natively on PSP", "Own project. Low-level C, tested on real hardware.",
   ("C","PSP","Docker"),
   [("Problem","Run decompiled games without an emulator."),("Built","Ports on top of community projects, with AI coding agents."),("Decision","Make the test emulator as strict as the hardware."),("Result","Minish Cap: 60 fps full screen on a PSP-3000 (sharp and raw filters)."),("Note","No ROMs included. Not affiliated with Nintendo or other rights holders.")],

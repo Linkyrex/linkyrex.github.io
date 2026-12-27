@@ -63,3 +63,4 @@ summary{cursor:pointer;color:var(--accent);font-weight:600}
 .timeline h3{margin:0}
 .timeline ul.chips{padding-left:0}
 .mark small{font-size:.6rem;font-weight:800;color:var(--dim);text-transform:uppercase}
+@media (min-width:44rem){.grid article:first-child{grid-column:1/-1}.grid article:first-child .art{max-width:30rem;align-self:center}}
