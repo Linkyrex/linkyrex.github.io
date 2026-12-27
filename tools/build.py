@@ -25,65 +25,40 @@ def icon(name):
 def chips(*names):
     return '<ul class="chips">' + "".join(f"<li>{icon(n)}{n}</li>" for n in names) + "</ul>"
 
-def art(body):
-    return f'<svg class="art" viewBox="0 0 320 96" aria-hidden="true">{body}</svg>'
-
-def box(x, y, w, h, cls=""):
-    return f'<rect class="{cls}" x="{x}" y="{y}" width="{w}" height="{h}" rx="5"/>'
-
-def text(x, y, s, cls=""):
-    return f'<text class="{cls}" x="{x}" y="{y}" text-anchor="middle">{s}</text>'
-
-ARROW = lambda x: f'<path d="M{x} 48h34m-9-8 9 8-9 8"/>'
-
-SERVERS = "".join(box(x, y, 64, 20) + f'<circle cx="{x+11}" cy="{y+10}" r="3"/>' for x in (16,) for y in (12, 38, 64))
-ART_MIGRATE = art(SERVERS + ARROW(100) + text(194, 58, "3,000", "big") + text(194, 78, "servers") + box(250, 30, 56, 36, "on") + text(278, 54, "8", "inv"))
-ART_PROJECTS = art("".join(box(x, 14, 82, 56) + box(x+10, 24, 62, 12, "on") + box(x+10, 44, 62, 12, "on") + text(x+41, 88, l)
-                           for x, l in ((16, "project A"), (119, "project B"), (222, "project C"))))
-ART_PROXY = art(box(8, 26, 72, 44) + text(48, 53, "office") + ARROW(88)
-                + '<path class="on" d="M160 12l34 12v24c0 20-14 32-34 38-20-6-34-18-34-38V24z"/><path class="tick" d="M146 48l10 10 18-20"/>'
-                + ARROW(198) + box(240, 26, 72, 44) + text(276, 53, "isolated"))
-ART_PSP = art(box(72, 10, 176, 76, "") + box(114, 20, 92, 52, "on") + '<path d="M93 38v18m-9-9h18"/><circle cx="227" cy="38" r="5"/><circle cx="227" cy="58" r="5"/>'
-              + text(160, 52, "60 fps", "inv"))
-DB = '<path class="on" d="M134 26c0-16 52-16 52 0v44c0 16-52 16-52 0z"/><path class="tick" d="M134 26c0 14 52 14 52 0M134 48c0 14 52 14 52 0"/>'
-ART_MEMORY = art(box(14, 30, 70, 36) + text(49, 53, "agent") + '<path d="M90 48h38m-9-8 9 8-9 8M100 40l-9 8 9 8"/>' + DB
-                 + '<path d="M192 48h38m-9-8 9 8-9 8M202 40l-9 8 9 8"/>' + box(236, 30, 70, 36) + text(271, 53, "agent"))
-
-# (art, company chips, title, one line, tech, details, links)
+# (company chips, title, one line, tech, details, links)
 WORK = [
- (ART_MIGRATE, ("Red Hat","Commerzbank"), "RHEL 7 to 8 at bank scale", "Automated migration under BaFin and GDPR rules.",
+ (("Red Hat","Commerzbank"), "RHEL 7 to 8 at bank scale", "Automated migration under BaFin and GDPR rules.",
   ("Ansible","GCP","Azure","VMware"),
-  [("Problem","A bank’s servers had to move to a new major release."),("Built","Migration automation and automated provisioning."),("Result","3,000 servers migrated.")], ""),
- (ART_PROJECTS, (), "Several Airflow projects per host", "Critical infrastructure. No collisions, no moves.",
+  [("Problem","A bank’s servers had to move to a new major release."),("Built","Ansible automation for the migration, and automated provisioning on GCP, Azure and VMware."),("Result","3,000 servers migrated from RHEL 7 to 8.")], ""),
+ ((), "Several Airflow projects per host", "Critical infrastructure.",
   ("Ansible","Airflow","Docker"),
-  [("Problem","A second project would have overwritten the first one’s containers and database."),("Built","Separate names, ports and volumes, plus a port check before deployment."),("Decision","Keep existing names."),("Result","Merged. Existing templates stayed byte-identical.")], ""),
- (ART_PROXY, (), "Safe access to an isolated zone", "Deny by default, verified TLS.",
+  [("Problem","The deployment allowed one project per environment. A second one would have overwritten the first one’s containers and database volume."),("Built","Separate names, ports, volumes and variables per project, with a port conflict check before every deployment."),("Decision","Keep all existing names, so the running project did not have to move."),("Result","Merged. Rendered templates for the existing project stayed byte-identical.")], ""),
+ ((), "Safe access to an isolated zone", "Deny by default, verified TLS.",
   ("Nginx","Squid","TLS/PKI"),
-  [("Problem","A monitoring system needed HTTPS in and limited access out."),("Built","Reverse proxy and outbound proxy."),("Decision","Allow only listed hosts and domains."),("Result","HTTPS confirmed, deny rule tested.")], ""),
- (ART_PSP, (), "GBA games running natively on PSP", "Own project. Low-level C, tested on real hardware.",
+  [("Problem","A monitoring system in an isolated zone needed HTTPS access from the corporate network and limited access outbound."),("Built","An Nginx reverse proxy with verified TLS backends and a Squid outbound proxy."),("Decision","Deny by default. Squid only reaches hosts and domains on an allowlist."),("Result","HTTPS access confirmed working and the deny rule tested.")], ""),
+ ((), "GBA games running natively on PSP", "Own project. Low-level C, tested on real hardware.",
   ("C","PSP","Docker"),
-  [("Problem","Run decompiled games without an emulator."),("Built","Ports on top of community projects, with AI coding agents."),("Decision","Make the test emulator as strict as the hardware."),("Result","Minish Cap: 60 fps full screen on a PSP-3000 (sharp and raw filters)."),("Note","No ROMs included. Not affiliated with Nintendo or other rights holders.")],
+  [("Problem","Run a decompiled GBA game on the PSP’s own processor, without an emulator."),("Built","PSP ports of The Minish Cap and Pokémon Mystery Dungeon, on top of community decompilation and port projects, using AI coding agents."),("Decision","Make the PSP emulator as strict as the hardware, so crashes show up in automated tests."),("Result","Minish Cap: 60 fps full screen on a PSP-3000 (sharp and raw filters)."),("Note","No ROMs included. Not affiliated with Nintendo or other rights holders.")],
   '<a href="https://github.com/Linkyrex/minish-cap-psp">Minish Cap</a> <a href="https://github.com/Linkyrex/pmd-red-psp">Mystery Dungeon</a>'),
- (ART_MEMORY, (), "Long-term memory for AI agents", "Own project. One database for every session.",
+ ((), "Long-term memory for AI agents", "Own project. One database for every session.",
   ("PostgreSQL","MCP","Docker"),
-  [("Problem","Assistants forget, and local notes do not follow you."),("Built","A database they read and write over MCP, with hourly backups."),("Decision","One source of truth, not files per machine."),("Result","My daily worklog.")],
+  [("Problem","AI assistants forget between sessions, and notes kept on one machine do not follow you."),("Built","A PostgreSQL database that assistants read and write through the Model Context Protocol, with hourly backups."),("Decision","One database as the source of truth, instead of note files on each machine."),("Result","I use it daily as my worklog across sessions.")],
   '<a href="https://github.com/Linkyrex/mindmap">Source</a>'),
 ]
 
-def card(a, who, title, line, tech, details, links):
+def card(who, title, line, tech, details, links):
     who_html = chips(*who) if who else ""
     d = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in details)
     links_html = f'<p class="links">{links}</p>' if links else ""
-    return (f'<article>{a}{who_html}<h3>{title}</h3><p>{line}</p>{chips(*tech)}'
-            f'<details><summary>How</summary><dl>{d}</dl></details>{links_html}</article>')
+    return (f'<article>{who_html}<h3>{title}</h3><p>{line}</p><dl>{d}</dl>{chips(*tech)}{links_html}</article>')
 
 # (years, logo, company, role, one line)
 JOBS = [
- ("2024 – 2026", "Linux", "Computer &amp; Network Solutions, New Zealand", "Senior Software Integrator and Automation Expert", "Linux, Ansible and containers for an electricity distributor"),
- ("2024", "Jenkins", "THIS IS! Digital Media Group, Bangkok", "DevOps Engineer", "Jenkins, Docker and Kubernetes on Azure"),
- ("2019 – 2023", "Red Hat", "Red Hat, Munich", "IT Consultant", "Ansible and OpenShift for banking and industry"),
- ("2016 – 2017", None, "emenes GmbH", "Postproduction Trainee", "Internship"),
- ("2014 – 2016", None, "DIG GmbH", "Technical Support, ISP", ""),
+ ("2024 – 2026", "Linux", "Computer &amp; Network Solutions, New Zealand", "Senior Software Integrator and Automation Expert", ["Ran RHEL, Rocky and Debian systems for an electricity distributor, including a segmented SCADA environment","Built Ansible deployments for containerized Airflow and PostgreSQL, started from Git","Found a production database missing from nightly backups and a script that reported success after failed dumps","Set up Gitea, Zabbix, NetBox and Snipe-IT with backup, documentation and runbooks"]),
+ ("2024", "Jenkins", "THIS IS! Digital Media Group, Bangkok", "DevOps Engineer", ["Maintained Jenkins pipelines and container deployments with Docker and Kubernetes on Azure"]),
+ ("2019 – 2023", "Red Hat", "Red Hat, Munich", "IT Consultant", ["Commerzbank: migrated 3,000 servers from RHEL 7 to 8 with Ansible; automated provisioning on GCP, Azure and VMware","Fiducia &amp; GAD: infrastructure as code with Ansible for a large OpenShift environment","Bosch: infrastructure as code with Ansible and OpenShift for hybrid cloud"]),
+ ("2016 – 2017", None, "emenes GmbH", "Postproduction Trainee", ["Internship"]),
+ ("2014 – 2016", None, "DIG GmbH", "Technical Support, ISP", []),
 ]
 # exact months as on the CV
 MONTHS = ["02/2024 – 12/2026","01/2024 – 02/2024","09/2019 – 11/2023","09/2016 – 02/2017","2014 – 2016"]
@@ -93,7 +68,7 @@ def job(i, j):
     extra = chips("Commerzbank", "Fiducia &amp; GAD", "Bosch") if logo == "Red Hat" else ""
     mark = icon(logo) if logo else f"<small>{company.split()[0]}</small>"
     return (f'<li><span class="mark">{mark}</span><div><p class="when">{MONTHS[i]}</p><h3>{company}</h3>'
-            f'<p><b>{role}</b></p>' + (f'<p class="org">{line}</p>' if line else "") + extra + "</div></li>")
+            f'<p><b>{role}</b></p>' + ('<ul class="points">' + ''.join(f'<li>{x}</li>' for x in line) + '</ul>' if line else '') + extra + "</div></li>")
 
 SKILLS = [
  ("Linux", ("RHEL","Rocky Linux","Debian")),
@@ -139,7 +114,7 @@ page = f'''<!doctype html>
   <div>
     <h1>Tobias Allmendinger</h1>
     <p class="role">Senior Linux, DevOps and Automation Engineer</p>
-    <p>I automate and run Linux infrastructure.</p>
+    <p>I automate and run Linux infrastructure with Ansible, containers and CI/CD, mostly in banking and critical infrastructure.</p>
     {chips("Red Hat","Ansible","Docker","Kubernetes")}
     <p class="meta">Ex Red Hat · Remote, Thailand (UTC+7) · German, English</p>
     <ul class="actions">
@@ -159,7 +134,7 @@ page = f'''<!doctype html>
 
 <section aria-labelledby="ai-h">
   <h2 id="ai-h">How I work with AI coding agents</h2>
-  <ol class="steps"><li><b>1</b>Agent drafts</li><li><b>2</b>I review</li><li><b>3</b>I test on the real system</li></ol>
+  <p>I use them every day. They draft code and search faster than I can. I stay responsible for the result: I review the changes, test them, and check behaviour on the real system before I call it done.</p>
 </section>
 
 <section id="experience" aria-labelledby="exp-h">
